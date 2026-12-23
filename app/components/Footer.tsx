@@ -15,7 +15,7 @@ export default function Footer() {
         <strong>PROMISEVISUALS</strong>
         <span className="pvSigMade"><span className="ng" /> Proudly made in Nigeria</span>
       </div>
-      <p className="footerFine">© {new Date().getFullYear()} M King Reads · PROMISEVISUALS. Public-domain texts courtesy of Project Gutenberg volunteers.</p>
+      <p className="footerFine">© {new Date().getFullYear()} PromiseVisuals Digital Services. M King Reads and PromiseVisuals™ are our marks. <Link href="/copyright#our-rights">Copyright &amp; legal</Link>. Public-domain texts courtesy of Project Gutenberg volunteers.</p>
     </footer>
   );
 }

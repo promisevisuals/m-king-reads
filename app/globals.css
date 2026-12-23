@@ -1073,3 +1073,6 @@ html[data-pv-seen] .pvSplash, .pvSplash.pvGone { display: none; }
 .lookalike h2 { font-family: var(--display); font-size: 24px; margin: 6px 0 6px; }
 .lookalike p { max-width: 640px; }
 .lookalike .btn { margin-top: 8px; }
+
+.legalCard a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.footerFine a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

@@ -19,6 +19,19 @@ export default function CopyrightPage() {
           <p>M King Reads is a reading platform. The legal status and permitted use of a work can depend on its source, licence, rights holder and the jurisdiction in which it is accessed.</p>
         </div>
 
+        <div className="legalCard" id="our-rights">
+          <h2>Who owns M King Reads</h2>
+          <p>© {new Date().getFullYear()} PromiseVisuals Digital Services. All rights reserved.</p>
+          <p>M King Reads is made and owned by PromiseVisuals Digital Services, a business name registered in Nigeria with the Corporate Affairs Commission (CAC) under the Companies and Allied Matters Act 2020, Business Name Registration No. 10025400. PromiseVisuals™ is our trademark (registration pending with the Nigerian Trademarks Registry). The M King Reads name and logo are also our marks.</p>
+          <p>Everything we created for M King Reads is protected by copyright under the Nigerian Copyright Act 2022 and international copyright treaties: the code, the design and layout, logos, our own descriptions, collections and written text. You may not copy, resell or republish them, make look-alike apps or websites, or use the PromiseVisuals or M King Reads name or logo in a way that suggests we made, own or support something we did not, without our written permission.</p>
+          <p>Novels published on M King Reads by writers belong to their authors. Books from Project Gutenberg and other sources keep their own rights and terms, as explained below.</p>
+        </div>
+
+        <div className="legalCard">
+          <h2>Report copying or misuse</h2>
+          <p>If you see our work copied, our name misused, or a book on M King Reads that you believe infringes your rights, email <a href="mailto:uchepromiseok@gmail.com?subject=M%20King%20Reads%3A%20copyright%20report">uchepromiseok@gmail.com</a> with a link or screenshot. We take every report seriously and will act on it, including removing content and taking legal action where needed.</p>
+        </div>
+
         <div className="legalCard">
           <h2>Our general approach</h2>
           <p>M King Reads may provide access to books and reading materials from our own catalogue and from third-party sources. We aim to identify the source of externally provided works and preserve relevant source information.</p>
