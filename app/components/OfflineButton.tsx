@@ -74,7 +74,8 @@ export default function OfflineButton({ bookId, title, author, coverUrl, urls, c
           <div className="modal" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true">
             <Crown size={28} className="gold" />
             <h3>Download unlimited books with Plus</h3>
-            <p>Free readers can keep {FREE_OFFLINE_LIMIT} book offline. Plus members can download as many as they like — perfect for travel and saving data.</p>
+            <p>Free readers can keep {FREE_OFFLINE_LIMIT} book offline.</p>
+            <p data-upsell>Plus members can download as many as they like — perfect for travel and saving data.</p>
             <Link className="btn btnGold btnBlock" href="/premium">See Plus plans</Link>
             <button className="btn btnGhost btnBlock" onClick={() => setGate(false)}>Not now</button>
           </div>

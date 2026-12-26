@@ -3,12 +3,13 @@
 import { useState } from 'react';
 import { HeartHandshake } from 'lucide-react';
 import Checkout from '../components/Checkout';
+import PlayGate from '../components/PlayGate';
 import Footer from '../components/Footer';
 import { naira } from '../../lib/format';
 
 const AMOUNTS = [500, 1000, 2000, 5000, 10000];
 
-export default function SupportPage() {
+function SupportContent() {
   const [amount, setAmount] = useState(1000);
   const [custom, setCustom] = useState(false);
   return (
@@ -26,5 +27,13 @@ export default function SupportPage() {
       <div className="card"><Checkout kind="tip" amount={custom ? undefined : amount} /></div>
       <Footer />
     </main>
+  );
+}
+
+export default function SupportPage() {
+  return (
+    <PlayGate>
+      <SupportContent />
+    </PlayGate>
   );
 }

@@ -3,11 +3,12 @@
 import { useEffect, useState } from 'react';
 import { BarChart3, Megaphone, Target, Users } from 'lucide-react';
 import Checkout from '../components/Checkout';
+import PlayGate from '../components/PlayGate';
 import Footer from '../components/Footer';
 import { DEFAULT_BILLING, fetchBilling, type Billing } from '../../lib/account';
 import { naira } from '../../lib/format';
 
-export default function AdvertisePage() {
+function AdvertiseContent() {
   const [billing, setBilling] = useState<Billing>(DEFAULT_BILLING);
   const [weeks, setWeeks] = useState(1);
   useEffect(() => { fetchBilling().then(setBilling); }, []);
@@ -33,5 +34,13 @@ export default function AdvertisePage() {
       </div>
       <Footer />
     </main>
+  );
+}
+
+export default function AdvertisePage() {
+  return (
+    <PlayGate>
+      <AdvertiseContent />
+    </PlayGate>
   );
 }

@@ -52,7 +52,8 @@ export default function LessonPlayer({ lang, langName, courseTitle, bookUrl, sou
         <div className="card lockedCard">
           <Lock size={28} className="gold" />
           <h3>This lesson is part of Plus</h3>
-          <p className="dim">Lessons 1–{freeLessons} are free. Plus unlocks all {total} {langName} lessons{bookUrl ? ', the course book' : ''}, plus ad-free reading, offline books and Read-Aloud.</p>
+          <p className="dim">Lessons 1–{freeLessons} are free.</p>
+          <p className="dim" data-upsell>Plus unlocks all {total} {langName} lessons{bookUrl ? ', the course book' : ''}, plus ad-free reading, offline books and Read-Aloud.</p>
           <div className="row"><Link className="btn btnGold" href="/premium"><Crown size={15} /> Get Plus</Link><Link className="btn btnGhost" href={`/naija/${lang}/learn/1`}>Try lesson 1</Link></div>
         </div>
       ) : (

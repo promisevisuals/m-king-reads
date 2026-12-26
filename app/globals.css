@@ -1076,3 +1076,10 @@ html[data-pv-seen] .pvSplash, .pvSplash.pvGone { display: none; }
 
 .legalCard a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .footerFine a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Google Play app (lib/playstore.ts): no links to buying Plus, paying support or booking adverts,
+   and no "upgrade" promotions. The website is unchanged. */
+html[data-play] a[href^="/premium"],
+html[data-play] a[href^="/support"],
+html[data-play] a[href^="/advertise"],
+html[data-play] [data-upsell] { display: none !important; }

@@ -1,5 +1,6 @@
 'use client';
 
+import { isPlayApp } from '../../lib/playstore';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Crown, Megaphone } from 'lucide-react';
@@ -47,7 +48,7 @@ export default function SponsorSlot({ variant = 'banner' }: { variant?: 'banner'
   }, [sponsor, plus, ready]);
 
   useEffect(() => {
-    if (!loaded || sponsor || plus || !ready || !ADSENSE_CLIENT || !adRef.current) return;
+    if (!loaded || sponsor || plus || !ready || !ADSENSE_CLIENT || !adRef.current || isPlayApp()) return;
     try { ((window as any).adsbygoogle = (window as any).adsbygoogle || []).push({}); } catch {}
   }, [loaded, sponsor, plus, ready]);
 
@@ -65,7 +66,8 @@ export default function SponsorSlot({ variant = 'banner' }: { variant?: 'banner'
     );
   }
 
-  if (ADSENSE_CLIENT && ADSENSE_SLOT) {
+  // No AdSense inside the Google Play app; the house card below has no buying links there (CSS hides them).
+  if (ADSENSE_CLIENT && ADSENSE_SLOT && !isPlayApp()) {
     return (
       <aside className={`adSlot adSlot-${variant}`} aria-label="Advertisement">
         <span className="adTag">Ad</span>
@@ -76,7 +78,7 @@ export default function SponsorSlot({ variant = 'banner' }: { variant?: 'banner'
   }
 
   return (
-    <aside className={`adSlot adHouse adSlot-${variant}`}>
+    <aside className={`adSlot adHouse adSlot-${variant}`} data-upsell>
       <div className="adHouseIcon"><Crown size={20} /></div>
       <div><strong>Go ad-free with M King Reads Plus</strong><p>Offline books, Read-Aloud and premium themes.</p></div>
       <div className="adHouseActions">

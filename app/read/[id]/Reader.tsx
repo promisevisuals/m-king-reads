@@ -356,7 +356,7 @@ export default function Reader({
           <div className="modal" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true">
             <Crown size={28} className="gold" />
             <h3>{gate} is a Plus feature</h3>
-            <p>Upgrade to M King Reads Plus for unlimited Read-Aloud, offline downloads, premium themes and fonts — and no ads.</p>
+            <p data-upsell>Upgrade to M King Reads Plus for unlimited Read-Aloud, offline downloads, premium themes and fonts — and no ads.</p>
             <Link className="btn btnGold btnBlock" href="/premium">See Plus plans</Link>
             <button className="btn btnGhost btnBlock" onClick={() => setGate(null)}>Keep reading</button>
           </div>

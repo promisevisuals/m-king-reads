@@ -6,10 +6,11 @@ import { Check, Copy, Loader2, ShieldCheck } from 'lucide-react';
 import { supabase } from '../../lib/supabase-browser';
 import { fetchBilling, useAccount, type Billing } from '../../lib/account';
 import { naira } from '../../lib/format';
+import { isPlayApp } from '../../lib/playstore';
 
 type Kind = 'plus' | 'tip' | 'sponsor' | 'book';
 
-export default function Checkout({ kind, period = 'monthly', amount: fixedAmount, onDone, presetNote = '', bookId }: {
+function CheckoutInner({ kind, period = 'monthly', amount: fixedAmount, onDone, presetNote = '', bookId }: {
   kind: Kind; period?: 'monthly' | 'yearly'; amount?: number; onDone?: () => void; presetNote?: string; bookId?: string;
 }) {
   const { user, ready } = useAccount();
@@ -100,4 +101,14 @@ export default function Checkout({ kind, period = 'monthly', amount: fixedAmount
       <p className="checkoutSafe"><ShieldCheck size={14} /> Only send to the account above. We never ask for your card PIN or OTP.</p>
     </form>
   );
+}
+
+type CheckoutProps = Parameters<typeof CheckoutInner>[0];
+
+/** Buying is not part of the Google Play app (lib/playstore.ts), so there it shows nothing. */
+export default function Checkout(props: CheckoutProps) {
+  const [play, setPlay] = useState(false);
+  useEffect(() => setPlay(isPlayApp()), []);
+  if (play) return null;
+  return <CheckoutInner {...props} />;
 }

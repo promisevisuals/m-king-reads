@@ -8,6 +8,7 @@ import CopyrightNotice from './components/CopyrightNotice';
 import AppNav from './components/AppNav';
 import BrandSplash from './components/BrandSplash';
 import MovedHome from './components/MovedHome';
+import { PLAY_DETECT_SCRIPT } from '../lib/playstore';
 
 const display = Fraunces({ subsets: ['latin'], variable: '--font-display', display: 'swap', axes: ['opsz'] });
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
@@ -45,6 +46,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Google Play app: hide buying (see lib/playstore.ts). Runs before the page draws. */}
+        <script dangerouslySetInnerHTML={{ __html: PLAY_DETECT_SCRIPT }} />
+      </head>
       <body>
         <MovedHome />
         <BrandSplash />

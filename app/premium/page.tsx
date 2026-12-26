@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import PremiumClient from './PremiumClient';
+import PlayGate from '../components/PlayGate';
 
 export const metadata: Metadata = {
   title: 'M King Reads Plus',
@@ -7,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function PremiumPage() {
-  return <PremiumClient />;
+  return (
+    <PlayGate>
+      <PremiumClient />
+    </PlayGate>
+  );
 }

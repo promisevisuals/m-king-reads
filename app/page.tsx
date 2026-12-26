@@ -169,7 +169,7 @@ export default async function Home() {
 
       {rails.slice(0, 3).map(r => <Rail key={r.title} title={r.title} kicker={r.kicker} href={r.href} books={bySlugs(books, r.slugs).slice(0, 14)} />)}
 
-      <section className="plusBand">
+      <section className="plusBand" data-upsell>
         <div>
           <span className="kicker"><Crown size={14} /> M KING READS PLUS</span>
           <h2>Read more. Pay less than a plate of jollof.</h2>

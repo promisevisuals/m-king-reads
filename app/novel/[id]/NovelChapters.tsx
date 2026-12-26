@@ -8,6 +8,7 @@ import { useAccount } from '../../../lib/account';
 import { naira } from '../../../lib/format';
 import { wordsToMinutes, type NovelAccess, type TocRow } from '../../../lib/novels';
 import Checkout from '../../components/Checkout';
+import { isPlayApp } from '../../../lib/playstore';
 
 type BookLite = { id: string; title: string; access: NovelAccess; price_ngn: number; free_chapters: number };
 
@@ -56,7 +57,7 @@ export default function NovelChapters({ book }: { book: BookLite }) {
                   <span className="dim small">{wordsToMinutes(c.word_count)} min</span>
                 </Link>
               ) : (
-                <button className="lesson lessonLocked" onClick={() => book.access === 'paid' ? setBuying(true) : (window.location.href = '/premium')}>
+                <button className="lesson lessonLocked" onClick={() => { if (isPlayApp()) return; if (book.access === 'paid') setBuying(true); else window.location.href = '/premium'; }}>
                   <span className="lessonNo">{c.chapter_position}</span><span className="lessonTitle">{c.title}</span>
                   <span className="lockTag"><Lock size={12} /> {book.access === 'paid' ? 'Buy' : 'Plus'}</span>
                 </button>

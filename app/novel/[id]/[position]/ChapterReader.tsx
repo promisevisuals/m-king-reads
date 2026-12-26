@@ -71,10 +71,10 @@ export default function ChapterReader({ book, position }: { book: BookLite; posi
             <Lock size={28} />
             <h2>Chapter {position}{row ? `: ${row.title}` : ''}</h2>
             {book.access === 'plus' ? (
-              <><p className="dim">Keep reading with M King Reads Plus. You get every Plus novel, and the writer earns from your reads.</p>
+              <><p className="dim">This chapter is for M King Reads Plus members.</p><p className="dim" data-upsell>Keep reading with M King Reads Plus. You get every Plus novel, and the writer earns from your reads.</p>
                 <Link className="btn btnGold" href="/premium"><Crown size={16} /> Get Plus</Link></>
             ) : (
-              <><p className="dim">Buy the full book to read every chapter. Most of the money goes to {book.author || 'the writer'}.</p>
+              <><p className="dim" data-upsell>Buy the full book to read every chapter. Most of the money goes to {book.author || 'the writer'}.</p>
                 <Link className="btn btnGold" href={`/novel/${book.id}`}><ShoppingBag size={16} /> Buy · {naira(book.price_ngn)}</Link></>
             )}
             {!user && <p className="small">Already paid? <Link className="gold" href={`/login?next=/novel/${book.id}/${position}`}>Sign in</Link></p>}
