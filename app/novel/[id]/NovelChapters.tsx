@@ -68,8 +68,7 @@ export default function NovelChapters({ book }: { book: BookLite }) {
       </section>
       <p className="dim small" style={{ marginTop: 12 }}>
         Something wrong with this book?{' '}
-        <a href={`mailto:promisevisuals.apps@gmail.com?subject=${encodeURIComponent(`Report a book: ${book.title}`)}&body=${encodeURIComponent(`Book: ${book.title}\nLink: https://mkingreads.promisevisuals.com/novel/${book.id}\nWhat is wrong:`)}`}>Report this book</a>
-        . An editor checks every report.
+        <a href={`mailto:promisevisuals.apps@gmail.com?subject=${encodeURIComponent(`Report a book: ${book.title}`)}&body=${encodeURIComponent(`Book: ${book.title}\nLink: https://mkingreads.promisevisuals.com/novel/${book.id}\nWhat is wrong:`)}`}>Report this book</a>. An editor checks every report.
       </p>
 
       {buying && (
